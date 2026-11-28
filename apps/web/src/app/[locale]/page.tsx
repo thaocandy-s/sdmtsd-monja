@@ -1,4 +1,4 @@
-import { BeerOpening } from "@/shared/components/BeerOpening";
+import { BeerOpeningVideo } from "@/shared/components/beer-opening-video";
 import { HeroSection } from "./_components/HeroSection";
 import { PopularMenuSection } from "./_components/PopularMenuSection";
 import { BeerArtSection } from "./_components/BeerArtSection";
@@ -85,7 +85,7 @@ export default async function HomePage() {
 
   return (
     <main>
-      <BeerOpening page="home" />
+      <BeerOpeningVideo />
       <HeroSection initialBanners={serializedBanners} />
 
       <RestaurantIntroSection
