@@ -1,0 +1,2 @@
+ALTER TABLE "Restaurant"
+ADD COLUMN "foreignMenuImages" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];

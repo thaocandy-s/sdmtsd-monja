@@ -1,0 +1,2 @@
+ALTER TABLE "MediaCoverage"
+ALTER COLUMN "imageUrl" DROP NOT NULL;

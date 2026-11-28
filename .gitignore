@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.turbo/
+dist/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+.vercel
+.prisma/
+.env*
+docs/
+.work/
+backups/
+.DS_Store
+**/.DS_Store

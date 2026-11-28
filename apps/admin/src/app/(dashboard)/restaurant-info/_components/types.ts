@@ -1,0 +1,98 @@
+export interface SocialLink {
+  id: string;
+  label: string;
+  url: string;
+  icon: string;
+  sortOrder: number;
+}
+
+export interface Restaurant {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  address: string | null;
+  phone: string | null;
+  email: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  googlePlaceId: string | null;
+  googleMapQuery: string | null;
+  openingHours: Record<string, string> | null;
+  holidays: Record<string, unknown> | string[] | null;
+  socialLinks: SocialLink[] | Record<string, string> | null;
+  homeIntroTitle: string | null;
+  homeIntroDescription: string | null;
+  homeIntroImageUrl: string | null;
+  showHomeIntro: boolean;
+  monjaImageUrl: string | null;
+  monjaVideoUrl: string | null;
+  showMonjaSection: boolean;
+  beerArtEyebrowEn: string | null;
+  beerArtEyebrowJa: string | null;
+  beerArtTitleEn: string | null;
+  beerArtTitleJa: string | null;
+  beerArtDescriptionEn: string | null;
+  beerArtDescriptionJa: string | null;
+  challengeImageUrl: string | null;
+  challengeEyebrowEn: string | null;
+  challengeEyebrowJa: string | null;
+  challengeTitleEn: string | null;
+  challengeTitleJa: string | null;
+  challengeDescriptionEn: string | null;
+  challengeDescriptionJa: string | null;
+  otherImageUrl: string | null;
+  otherTitleEn: string | null;
+  otherTitleJa: string | null;
+  otherDescriptionEn: string | null;
+  otherDescriptionJa: string | null;
+  foreignMenuImages: string[];
+  foodMenuImages: string[];
+  drinkMenuImages: string[];
+  isActive: boolean;
+}
+
+export interface RestaurantFormData {
+  name: string;
+  slug: string;
+  description: string;
+  address: string;
+  phone: string;
+  email: string;
+  latitude: string;
+  longitude: string;
+  googlePlaceId: string;
+  googleMapQuery: string;
+  openingHours: Record<string, string>;
+  holidays: string;
+  socialLinks: SocialLink[];
+  homeIntroTitle: string;
+  homeIntroDescription: string;
+  homeIntroImageUrl: string;
+  showHomeIntro: boolean;
+  monjaImageUrl: string;
+  monjaVideoUrl: string;
+  showMonjaSection: boolean;
+  beerArtEyebrowEn: string;
+  beerArtEyebrowJa: string;
+  beerArtTitleEn: string;
+  beerArtTitleJa: string;
+  beerArtDescriptionEn: string;
+  beerArtDescriptionJa: string;
+  challengeImageUrl: string;
+  challengeEyebrowEn: string;
+  challengeEyebrowJa: string;
+  challengeTitleEn: string;
+  challengeTitleJa: string;
+  challengeDescriptionEn: string;
+  challengeDescriptionJa: string;
+  otherImageUrl: string;
+  otherTitleEn: string;
+  otherTitleJa: string;
+  otherDescriptionEn: string;
+  otherDescriptionJa: string;
+  foreignMenuImages: string[];
+  foodMenuImages: string[];
+  drinkMenuImages: string[];
+  isActive: boolean;
+}

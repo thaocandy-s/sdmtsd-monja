@@ -1,0 +1,3 @@
+ALTER TABLE "Restaurant"
+ADD COLUMN "foodMenuImages" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN "drinkMenuImages" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
