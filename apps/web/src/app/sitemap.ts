@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next";
 
 const baseUrl = process.env.NEXT_PUBLIC_WEB_URL || "https://restohub.com";
-const locales = ["en", "ja"];
+import { routing } from "@/i18n/routing";
+
+const locales = [...routing.locales];
 
 const staticPages = [
   "",
