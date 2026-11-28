@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { AnimatedSection } from "@/shared/components/animated-section-lazy";
 import { getYouTubeEmbedUrl } from "@resto-hub/utils";
 import { ImagePlaceholder } from "@/shared/components/LoadingImage";
+import { SteamOverlay } from "@/shared/components/steam-overlay";
 
 interface MonjaGuideSectionProps {
   imageUrl: string | null;
@@ -47,6 +48,7 @@ export function MonjaGuideSection({ imageUrl, videoUrl }: MonjaGuideSectionProps
         </div>
 
         <div className="relative overflow-hidden rounded-3xl border border-gold-500/20 bg-background shadow-2xl shadow-black/25">
+          <SteamOverlay />
           {youtubeEmbedUrl ? (
             <iframe
               src={youtubeEmbedUrl}

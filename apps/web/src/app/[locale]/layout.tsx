@@ -8,6 +8,7 @@ import { Header } from "@/shared/components/header";
 import { Footer } from "@/shared/components/footer";
 import { MobileBottomNav } from "@/shared/components/mobile-bottom-nav";
 import { ScrollToTopButton } from "@/shared/components/scroll-to-top-button";
+import { FestivalMusic } from "@/shared/components/festival-music";
 import { TrackPageView } from "@/shared/components/TrackPageView";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -51,15 +52,25 @@ export async function generateMetadata({
     alternates: {
       canonical: `/${locale}`,
       languages: {
-        en: "/en",
-        ja: "/ja",
-        "x-default": "/en",
+        ...Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
+        "x-default": "/ja",
       },
     },
     openGraph: {
       type: "website",
       siteName: restaurant?.name || "Resto Hub",
-      locale: locale === "ja" ? "ja_JP" : "en_US",
+      locale:
+        (
+          {
+            ja: "ja_JP",
+            en: "en_US",
+            zh: "zh_CN",
+            "zh-TW": "zh_TW",
+            ko: "ko_KR",
+            th: "th_TH",
+            vi: "vi_VN",
+          } as Record<string, string>
+        )[locale] || "en_US",
       images: restaurant?.logoUrl ? [restaurant.logoUrl] : undefined,
     },
     icons: {
@@ -69,7 +80,7 @@ export async function generateMetadata({
   };
 }
 
-type Locale = "en" | "ja";
+type Locale = (typeof routing.locales)[number];
 
 export default async function LocaleLayout({
   children,
@@ -145,6 +156,7 @@ export default async function LocaleLayout({
             <Footer initialInfo={footerInfo} />
             <MobileBottomNav phone={restaurant?.phone || "090-1234-5678"} />
             <ScrollToTopButton />
+            <FestivalMusic />
             <TrackPageView />
           </div>
         </NextIntlClientProvider>

@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cache } from "react";
@@ -53,7 +54,9 @@ export async function generateMetadata({
     description: food.description || undefined,
     alternates: {
       canonical: `/${locale}/menu/${food.id}`,
-      languages: { en: `/en/menu/${food.id}`, ja: `/ja/menu/${food.id}` },
+      languages: Object.fromEntries(
+          routing.locales.map((l) => [l, `/${l}/menu/${food.id}`])
+        ),
     },
     openGraph: {
       title: food.name,

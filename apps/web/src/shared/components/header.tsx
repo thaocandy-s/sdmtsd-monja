@@ -22,6 +22,8 @@ export function Header({ initialInfo }: HeaderProps) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
   const moreId = useId();
   const moreRef = useRef<HTMLDivElement>(null);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
@@ -40,6 +42,7 @@ export function Header({ initialInfo }: HeaderProps) {
   useEffect(() => {
     setIsOpen(false);
     setIsMoreOpen(false);
+    setIsLangOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -48,21 +51,35 @@ export function Header({ initialInfo }: HeaderProps) {
         setIsOpen(false);
       }
       if (!moreRef.current?.contains(event.target as Node)) setIsMoreOpen(false);
+      if (!langRef.current?.contains(event.target as Node)) setIsLangOpen(false);
     }
 
-    if (isOpen || isMoreOpen) {
+    if (isOpen || isMoreOpen || isLangOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isOpen, isMoreOpen]);
+  }, [isOpen, isMoreOpen, isLangOpen]);
 
-  const toggleLanguage = () => {
-    const nextLocale = locale === "ja" ? "en" : "ja";
+  const LANGUAGE_OPTIONS = [
+    { code: "ja", label: "日本語", short: "JA" },
+    { code: "en", label: "English", short: "EN" },
+    { code: "zh", label: "简体中文", short: "简体" },
+    { code: "zh-TW", label: "繁體中文（台灣）", short: "繁體" },
+    { code: "ko", label: "한국어", short: "한국어" },
+    { code: "th", label: "ไทย", short: "ไทย" },
+    { code: "vi", label: "Tiếng Việt", short: "VI" },
+  ] as const;
+
+  const switchLanguage = (nextLocale: string) => {
+    setIsLangOpen(false);
     // Locale-aware navigation keeps the current path and swaps only the locale
     router.replace(pathname, { locale: nextLocale });
   };
+
+  const currentLanguage =
+    LANGUAGE_OPTIONS.find((option) => option.code === locale) || LANGUAGE_OPTIONS[0];
 
   const navItems = [
     { href: "/menu", label: t("menu") },
@@ -218,17 +235,42 @@ export function Header({ initialInfo }: HeaderProps) {
         {/* CTA + Language Switcher + Mobile Menu Button */}
         <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-3 flex-shrink-0">
           {/* Language Switcher */}
-          <button
-            onClick={toggleLanguage}
-            className="flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-semibold border border-border bg-background hover:bg-background-tertiary text-foreground transition-colors cursor-pointer"
-            title="Switch Language"
-            aria-label={
-              locale === "ja" ? "Switch language to English" : "Switch language to Japanese"
-            }
-          >
-            <Globe className="w-3.5 h-3.5 text-gold-400" />
-            <span>{locale === "ja" ? "EN" : "JA"}</span>
-          </button>
+          <div className="relative" ref={langRef}>
+            <button
+              onClick={() => setIsLangOpen(!isLangOpen)}
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-semibold border border-border bg-background hover:bg-background-tertiary text-foreground transition-colors cursor-pointer"
+              title="Switch Language"
+              aria-label="Switch language"
+              aria-haspopup="listbox"
+              aria-expanded={isLangOpen}
+            >
+              <Globe className="w-3.5 h-3.5 text-gold-400" />
+              <span>{currentLanguage.short}</span>
+              <ChevronDown className="w-3 h-3" />
+            </button>
+            {isLangOpen && (
+              <div
+                role="listbox"
+                className="absolute right-0 top-full z-50 mt-2 w-48 rounded-md border border-border bg-background py-1 shadow-lg shadow-black/40"
+              >
+                {LANGUAGE_OPTIONS.map((option) => (
+                  <button
+                    key={option.code}
+                    role="option"
+                    aria-selected={option.code === locale}
+                    onClick={() => switchLanguage(option.code)}
+                    className={`block w-full px-3 py-2 text-left text-xs transition-colors hover:bg-background-tertiary ${
+                      option.code === locale
+                        ? "font-semibold text-gold-400"
+                        : "text-foreground"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           <a
             href={`tel:${phone}`}
